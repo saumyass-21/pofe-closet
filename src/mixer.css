@@ -1,0 +1,58 @@
+/* colour pairs and the big palette inside the themes menu */
+.combo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.combo, .slot, .swatch { cursor: pointer; color: inherit; }
+.combo { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 5px; border: 2px solid transparent; border-radius: 12px; background: none; font: 700 9px/1.25 'DM Sans', sans-serif; }
+.combo span { width: 100%; height: 28px; border-radius: 8px; border: 1.5px solid var(--ink, #45202f); }
+.combo[aria-pressed="true"] { border-color: var(--accent, #e91e8b); }
+
+.slots { display: flex; gap: 6px; margin-bottom: 8px; }
+.slot { display: flex; align-items: center; gap: 6px; flex: 1; justify-content: center; padding: 6px; border: 2px solid transparent; border-radius: 20px; background: rgba(127, 127, 127, 0.14); font: 800 10px 'DM Sans', sans-serif; }
+.slot span { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ink, #45202f); }
+.slot[aria-pressed="true"] { border-color: var(--accent, #e91e8b); }
+
+.swatches { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+.swatch { aspect-ratio: 1; padding: 0; border: 1.5px solid var(--ink, #45202f); border-radius: 50%; }
+.swatch[aria-pressed="true"] { outline: 3px solid var(--accent, #e91e8b); outline-offset: 1px; }
+/* the rainbow dot opens the device's own colour picker */
+.swatch.any { position: relative; background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red); }
+.swatch.any input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+/* thumbnails: small enough to see the repeat */
+.theme-preview[data-kind="checker"] { background-size: 30px; }
+.theme-preview[data-kind="stripes"] { background-size: 18px; }
+
+/* let the chosen pattern show on the front page, with a solid wash behind the words */
+html[data-skin="custom"] .hero::before { background: radial-gradient(ellipse 58% 80% at 25% 50%, var(--surface) 55%, color-mix(in srgb, var(--surface) 15%, transparent) 100%); }
+@media (max-width: 900px) {
+  html[data-skin="custom"] .hero::before { background: linear-gradient(color-mix(in srgb, var(--surface) 92%, transparent) 55%, color-mix(in srgb, var(--surface) 20%, transparent) 75%); }
+}
+.theme-preview[data-kind="cake"] { background-size: 46px; }
+.theme-preview[data-kind="piano"] { background-size: 70px; }
+.theme-preview[data-kind="stardots"] { background-size: 22px; }
+.theme-preview[data-kind="harlequin"] { background-size: 22px; }
+.theme-preview[data-kind="dots"] { background-size: 26px; }
+.theme-preview[data-kind="gingham"] { background-size: 22px; }
+.theme-preview[data-kind="toile"] { background-size: 80px; }
+
+/* mix your own: plain shapes that take the chosen colours, instead of picture stickers */
+html[data-skin="custom"] .stk { display: inline-flex; background: none; -webkit-mask: none; mask: none; color: transparent; text-shadow: none; filter: drop-shadow(0 0 1px var(--surface)) drop-shadow(0 0 2px var(--surface)); }
+html[data-skin="custom"] .stk::before { content: ""; width: 100%; height: 100%; background: var(--accent); -webkit-mask: var(--shape) center / contain no-repeat; mask: var(--shape) center / contain no-repeat; }
+html[data-skin="custom"] .stk::after { content: none; }
+html[data-skin="custom"] :is(.topbar, .magazine-divider, .footer) .stk { filter: none; }
+html[data-skin="custom"] :is(.topbar, .magazine-divider, .footer) .stk::before { background: var(--bar-text); }
+html[data-skin="custom"] .contact-link .stk::before { background: currentColor; }
+html[data-skin="custom"] { --shape-sparkle: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%202C54%2032%2068%2046%2098%2050C68%2054%2054%2068%2050%2098C46%2068%2032%2054%202%2050C32%2046%2046%2032%2050%202Z%27/%3E%3C/svg%3E"); }
+html[data-skin="custom"] { --shape-twinkle: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M38%2014C41%2040%2050%2049%2076%2052C50%2055%2041%2064%2038%2090C35%2064%2026%2055%200%2052C26%2049%2035%2040%2038%2014ZM78%202C79%2014%2084%2019%2096%2020C84%2021%2079%2026%2078%2038C77%2026%2072%2021%2060%2020C72%2019%2077%2014%2078%202Z%27/%3E%3C/svg%3E"); }
+html[data-skin="custom"] { --shape-heart: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%2090C20%2070%206%2052%206%2034C6%2020%2017%2010%2029%2010C39%2010%2047%2017%2050%2026C53%2017%2061%2010%2071%2010C83%2010%2094%2020%2094%2034C94%2052%2080%2070%2050%2090Z%27/%3E%3C/svg%3E"); }
+html[data-skin="custom"] { --shape-bow: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M48%2044C30%2018%204%2016%206%2034C8%2040%208%2056%206%2062C4%2080%2030%2074%2048%2052ZM52%2044C70%2018%2096%2016%2094%2034C92%2040%2092%2056%2094%2062C96%2080%2070%2074%2052%2052ZM42%2040H58V58H42ZM44%2056L26%2092L36%2088L42%2096L54%2058ZM56%2056L74%2092L64%2088L58%2096L46%2058Z%27/%3E%3C/svg%3E"); }
+html[data-skin="custom"] { --shape-flower: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M50%204a21%2021%200%200%201%2017%2033a21%2021%200%200%201%2012%2037a21%2021%200%200%201-29-4a21%2021%200%200%201-29%204a21%2021%200%200%201%2012-37A21%2021%200%200%201%2050%204ZM50%2039a11%2011%200%201%200%20.1%200Z%27/%3E%3C/svg%3E"); }
+html[data-skin="custom"] .stk-star-pink { --shape: var(--shape-sparkle); }
+html[data-skin="custom"] .stk-star-zebra { --shape: var(--shape-twinkle); }
+html[data-skin="custom"] .stk-star-leopard { --shape: var(--shape-sparkle); }
+html[data-skin="custom"] .stk-stars-zebra { --shape: var(--shape-twinkle); }
+html[data-skin="custom"] .stk-heart-zebra { --shape: var(--shape-heart); }
+html[data-skin="custom"] .stk-hibiscus { --shape: var(--shape-flower); }
+html[data-skin="custom"] .stk-flower { --shape: var(--shape-flower); }
+html[data-skin="custom"] .stk-bow-pink { --shape: var(--shape-bow); }
+html[data-skin="custom"] .stk-bow-stripe { --shape: var(--shape-bow); }
+html[data-skin="custom"] .stk-phone { --shape: var(--shape-heart); }

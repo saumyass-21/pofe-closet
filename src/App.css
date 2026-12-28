@@ -1,0 +1,1286 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&family=Pacifico&family=Mochiy+Pop+One&family=Libre+Baskerville:wght@700&display=swap');
+
+:root {
+  --pink: #f2389a;
+  --hot-pink: #e91e8b;
+  --light-pink: #ffb2dc;
+  --pale-pink: #ffe0f0;
+  --brown: #45202f;
+  --chocolate: #754b42;
+  --dark-brown: #2d1722;
+  --cream: #fff3e5;
+  --lavender: #c7a5f5;
+  --purple: #8d58c7;
+  --yellow: #ffe17c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'DM Sans', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(#d9b8a8 0.8px, transparent 0.8px),
+    radial-gradient(#ffffff 1px, transparent 1px);
+  background-position: 0 0, 9px 11px;
+  background-size: 19px 19px, 31px 31px;
+}
+
+/* Navigation */
+
+.topbar {
+  min-height: 88px;
+  padding: 14px 4.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: var(--dark-brown);
+  color: var(--cream);
+  border-bottom: 4px solid var(--pink);
+  position: relative;
+  z-index: 5;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.brand-script {
+  color: var(--pink);
+  font-family: 'Pacifico', cursive;
+  font-size: 38px;
+  line-height: 1;
+  text-shadow: 2px 3px 0 #fff0f7, 4px 5px 0 #a92368;
+  transform: rotate(-5deg);
+}
+
+.brand-closet {
+  font-size: 23px;
+  font-weight: 800;
+  margin-left: 8px;
+}
+
+.brand-heart {
+  color: var(--pink);
+  font-size: 25px;
+  margin-left: 7px;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(15px, 3vw, 44px);
+}
+
+.navigation a {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.navigation a:hover {
+  color: var(--light-pink);
+  transform: translateY(-2px);
+}
+
+.edition {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--light-pink);
+}
+
+/* Hero */
+
+.hero {
+  min-height: 650px;
+  position: relative;
+  padding: 34px 5% 45px;
+  isolation: isolate;
+}
+
+.hero-top-label {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 25px;
+  background: var(--yellow);
+  border: 2px solid var(--brown);
+  border-radius: 40px;
+  box-shadow: 5px 6px 0 var(--brown);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  transform: rotate(-4deg);
+}
+
+.label-star {
+  font-size: 18px;
+  color: var(--hot-pink);
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  max-width: 1320px;
+  margin: 35px auto 0;
+  gap: 15px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  padding: 20px 0 0 5%;
+}
+
+.eyebrow {
+  color: #a34c83;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.hero-pofe {
+  position: relative;
+  z-index: 2;
+  color: var(--pink);
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(70px, 9vw, 125px);
+  font-weight: 400;
+  letter-spacing: -5px;
+  text-shadow:
+    2px 2px 0 white,
+    4px 4px 0 white,
+    6px 7px 0 #a51c62,
+    9px 10px 0 var(--brown);
+  transform: rotate(-5deg);
+  display: inline-block;
+}
+
+.hero-closet {
+  color: var(--dark-brown);
+  font-size: clamp(37px, 5vw, 65px);
+  font-weight: 900;
+  letter-spacing: -3px;
+  margin-left: -4px;
+}
+
+.girl-tagline {
+  display: inline-block;
+  background: var(--light-pink);
+  border: 1.5px solid var(--brown);
+  padding: 12px 23px;
+  margin: 25px 0 18px;
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic;
+  font-size: 17px;
+  box-shadow: 4px 5px 0 var(--brown);
+  transform: rotate(-2deg);
+}
+
+.hero-description {
+  max-width: 470px;
+  color: #72545c;
+  font-size: 16px;
+  line-height: 1.9;
+  margin: 12px 0 27px;
+}
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 35px;
+  padding: 18px 24px;
+  background: var(--hot-pink);
+  color: white;
+  border: 2px solid var(--brown);
+  box-shadow: 5px 6px 0 var(--brown);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.6px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hero-button span {
+  font-size: 19px;
+}
+
+.hero-button:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 3px 0 var(--brown);
+}
+
+.hero-footnote {
+  margin-top: 45px;
+  color: #a35c83;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+/* Mascot artwork */
+
+.hero-art {
+  min-height: 500px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.big-star {
+  position: absolute;
+  z-index: -2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -48%) rotate(-12deg);
+  font-size: clamp(300px, 38vw, 510px);
+  line-height: 1;
+  color: var(--lavender);
+  -webkit-text-stroke: 5px var(--brown);
+  text-shadow:
+    9px 10px 0 var(--pink),
+    15px 17px 0 var(--brown);
+  filter: drop-shadow(0 0 13px #f8a4d8);
+}
+
+.mascot-image {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: min(100%, 510px);
+  max-height: 540px;
+  height: auto;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 8px #fff)
+    drop-shadow(0 0 17px #f2389a);
+  transform: rotate(2deg);
+}
+
+/* Glitter overlay around mascot */
+
+.mascot-glitter {
+  position: absolute;
+  inset: 2% 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #fff 0 1px, transparent 2px),
+    radial-gradient(circle, #ff5bb4 0 1.5px, transparent 3px),
+    radial-gradient(circle, #f7d6ff 0 1px, transparent 2px),
+    radial-gradient(circle, #ffffff 0 1.5px, transparent 3px);
+  background-size: 29px 31px, 43px 47px, 57px 53px, 71px 67px;
+  background-position: 0 0, 12px 20px, 25px 5px, 38px 30px;
+  opacity: 0.8;
+  mask-image: radial-gradient(ellipse, black 0%, transparent 70%);
+}
+
+.star-sparkle {
+  position: absolute;
+  z-index: 3;
+  color: var(--hot-pink);
+  text-shadow: 0 0 9px white, 0 0 17px var(--pink);
+  animation: sparkle 2.2s ease-in-out infinite alternate;
+}
+
+.sparkle-a {
+  font-size: 52px;
+  top: 12%;
+  left: 8%;
+}
+
+.sparkle-b {
+  font-size: 38px;
+  right: 7%;
+  top: 37%;
+  color: var(--purple);
+  animation-delay: 0.7s;
+}
+
+.sparkle-c {
+  font-size: 65px;
+  bottom: 7%;
+  left: 17%;
+  animation-delay: 1.1s;
+}
+
+@keyframes sparkle {
+  from {
+    opacity: 0.45;
+    transform: scale(0.8) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.2) rotate(18deg);
+  }
+}
+
+/* Thought bubble */
+
+.thought-bubble {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  top: 10%;
+  width: 190px;
+  min-height: 105px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: 2px solid var(--brown);
+  border-radius: 50%;
+  background: #fffaf5;
+  box-shadow: 5px 6px 0 var(--light-pink);
+  transform: rotate(7deg);
+  text-align: center;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.thought-bubble::before {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: #fffaf5;
+  border: 2px solid var(--brown);
+  border-radius: 50%;
+  bottom: -17px;
+  left: 18px;
+}
+
+.thought-bubble::after {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: #fffaf5;
+  border: 1.5px solid var(--brown);
+  border-radius: 50%;
+  bottom: -34px;
+  left: 1px;
+}
+
+.thought-bubble i {
+  color: var(--hot-pink);
+  position: absolute;
+  right: 28px;
+  top: 13px;
+  font-size: 17px;
+}
+
+/* Leopard print stickers */
+
+.leopard-sticker {
+  position: absolute;
+  z-index: 3;
+  color: var(--pink);
+  font-size: 52px;
+  text-shadow: 2px 2px white, 4px 4px var(--brown);
+}
+
+.leopard-left {
+  left: 2%;
+  bottom: 12%;
+  transform: rotate(-14deg);
+}
+
+.fashion-sticker {
+  position: absolute;
+  z-index: 4;
+  font-size: 45px;
+  text-shadow: 2px 2px white, 3px 3px var(--brown);
+}
+
+.sticker-bow {
+  right: 7%;
+  bottom: 15%;
+  color: var(--hot-pink);
+  transform: rotate(12deg);
+}
+
+.sticker-star {
+  left: 9%;
+  top: 35%;
+  color: var(--yellow);
+}
+
+.sticker-heart {
+  right: 10%;
+  bottom: 37%;
+  color: var(--purple);
+  transform: rotate(-12deg);
+}
+
+.mini-caption {
+  position: absolute;
+  z-index: 4;
+  right: 8%;
+  bottom: 4%;
+  background: var(--yellow);
+  color: var(--brown);
+  border: 1.5px solid var(--brown);
+  padding: 9px 15px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  transform: rotate(-5deg);
+  box-shadow: 3px 4px 0 var(--brown);
+}
+
+/* Decorative floating details */
+
+.background-glitter {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--pink);
+  text-shadow: 0 0 12px white, 0 0 20px var(--pink);
+}
+
+.glitter-one {
+  top: 19%;
+  left: 2%;
+  font-size: 45px;
+}
+
+.glitter-two {
+  top: 48%;
+  right: 3%;
+  font-size: 60px;
+  color: var(--purple);
+}
+
+.glitter-three {
+  top: 75%;
+  left: 45%;
+  font-size: 36px;
+  color: var(--hot-pink);
+}
+
+/* Divider */
+
+.magazine-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  padding: 17px;
+  background: var(--dark-brown);
+  color: var(--light-pink);
+  border-top: 3px solid var(--pink);
+  border-bottom: 3px solid var(--pink);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.magazine-divider span:first-child,
+.magazine-divider span:last-child {
+  color: var(--yellow);
+  font-size: 21px;
+}
+
+/* Features */
+
+.features-section {
+  padding: 75px 6% 90px;
+  position: relative;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-kicker {
+  color: var(--hot-pink);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.section-heading h2 {
+  margin: 12px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  color: var(--brown);
+  text-shadow: 2px 2px 0 var(--light-pink);
+}
+
+.section-heading p {
+  color: #80616b;
+  font-size: 14px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  position: relative;
+  min-height: 350px;
+  padding: 27px 25px;
+  overflow: hidden;
+  border: 2px solid var(--brown);
+  box-shadow: 7px 8px 0 var(--brown);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+  transform: translate(4px, 4px) rotate(-1deg);
+  box-shadow: 3px 4px 0 var(--brown);
+}
+
+.closet-card {
+  background-color: #ffb5d9;
+  background-image:
+    radial-gradient(#8d3d5b 2px, transparent 2.5px);
+  background-size: 27px 27px;
+}
+
+.outfit-card {
+  background-color: #e7cafa;
+  background-image:
+    linear-gradient(45deg, #c49ae8 25%, transparent 25%, transparent 75%, #c49ae8 75%),
+    linear-gradient(45deg, #c49ae8 25%, transparent 25%, transparent 75%, #c49ae8 75%);
+  background-position: 0 0, 13px 13px;
+  background-size: 26px 26px;
+}
+
+.try-card {
+  background-color: #fff0c8;
+  background-image:
+    radial-gradient(#eaa0c3 1.5px, transparent 2px);
+  background-size: 18px 18px;
+}
+
+.card-number {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: var(--brown);
+}
+
+.feature-icon {
+  margin-top: 24px;
+  color: var(--hot-pink);
+  font-size: 44px;
+  line-height: 1;
+  text-shadow: 2px 2px white, 4px 4px var(--brown);
+}
+
+.feature-card h3 {
+  margin: 15px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--dark-brown);
+}
+
+.feature-card p {
+  max-width: 350px;
+  color: #54323e;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 13px;
+  background: var(--dark-brown);
+  color: white;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+
+.card-decoration {
+  position: absolute;
+  right: 14px;
+  bottom: 4px;
+  color: var(--hot-pink);
+  font-size: 60px;
+  opacity: 0.8;
+  text-shadow: 2px 2px white, 4px 4px var(--brown);
+}
+
+/* Footer */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 25px 5%;
+  background: var(--dark-brown);
+  color: var(--light-pink);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+  .topbar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .edition {
+    display: none;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    padding: 25px 3% 0;
+    text-align: center;
+  }
+
+  .hero h1 {
+    justify-content: center;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-art {
+    min-height: 470px;
+  }
+
+  .mascot-image {
+    width: min(85%, 450px);
+  }
+
+  .thought-bubble {
+    right: 5%;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+
+  .feature-card {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    padding: 17px 12px;
+  }
+
+  .brand-script {
+    font-size: 32px;
+  }
+
+  .navigation {
+    gap: 13px;
+  }
+
+  .navigation a {
+    font-size: 9px;
+    letter-spacing: 0.7px;
+  }
+
+  .hero {
+    padding: 30px 5% 35px;
+  }
+
+  .hero-top-label {
+    font-size: 8px;
+    padding: 10px 16px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .hero-pofe {
+    font-size: 76px;
+  }
+
+  .hero-closet {
+    font-size: 40px;
+  }
+
+  .hero-art {
+    min-height: 360px;
+  }
+
+  .big-star {
+    font-size: 300px;
+  }
+
+  .mascot-image {
+    width: 95%;
+    max-height: 390px;
+  }
+
+  .thought-bubble {
+    width: 135px;
+    min-height: 80px;
+    padding: 12px;
+    font-size: 11px;
+    right: -2%;
+    top: 2%;
+  }
+
+  .sparkle-a {
+    left: 0;
+    font-size: 35px;
+  }
+
+  .sparkle-b {
+    right: 0;
+    font-size: 30px;
+  }
+
+  .sparkle-c {
+    font-size: 40px;
+  }
+
+  .magazine-divider {
+    gap: 10px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .footer {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* =========================================================
+   GYARU MAKEOVER
+   These rules sit last, so they override the ones above.
+   ========================================================= */
+
+:root {
+  --leopard-pink: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%3E%3Crect%20width%3D%27240%27%20height%3D%27240%27%20fill%3D%27%23ffb8de%27/%3E%3Cg%20transform%3D%27translate%287%2016%29%20rotate%28202%29%20scale%280.97%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%287%20256%29%20rotate%28202%29%20scale%280.97%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28247%2016%29%20rotate%28202%29%20scale%280.97%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28247%20256%29%20rotate%28202%29%20scale%280.97%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2826%2055%29%20rotate%28281%29%20scale%281.12%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2813%20103%29%20rotate%28113%29%20scale%280.98%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28253%20103%29%20rotate%28113%29%20scale%280.98%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2829%20143%29%20rotate%2854%29%20scale%280.89%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2814%20175%29%20rotate%28328%29%20scale%281.08%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28254%20175%29%20rotate%28328%29%20scale%281.08%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2833%20-23%29%20rotate%28158%29%20scale%280.90%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2833%20217%29%20rotate%28158%29%20scale%280.90%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2854%2025%29%20rotate%28190%29%20scale%280.83%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2854%20265%29%20rotate%28190%29%20scale%280.83%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2871%2062%29%20rotate%28259%29%20scale%280.89%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2847%2098%29%20rotate%28280%29%20scale%281.09%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2865%20138%29%20rotate%28159%29%20scale%281.10%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2850%20179%29%20rotate%28306%29%20scale%280.90%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2870%20-23%29%20rotate%28132%29%20scale%281.08%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2870%20217%29%20rotate%28132%29%20scale%281.08%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2885%2015%29%20rotate%28320%29%20scale%281.15%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2885%20255%29%20rotate%28320%29%20scale%281.15%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28110%2061%29%20rotate%28358%29%20scale%280.92%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2895%2097%29%20rotate%28211%29%20scale%281.12%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28111%20139%29%20rotate%2894%29%20scale%280.92%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2892%20178%29%20rotate%28285%29%20scale%280.87%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28108%20-17%29%20rotate%28117%29%20scale%280.90%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28108%20223%29%20rotate%28117%29%20scale%280.90%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28131%2024%29%20rotate%2862%29%20scale%280.92%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28131%20264%29%20rotate%2862%29%20scale%280.92%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28147%2060%29%20rotate%2821%29%20scale%280.92%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28126%20105%29%20rotate%28146%29%20scale%281.06%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28155%20135%29%20rotate%28147%29%20scale%280.91%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28127%20182%29%20rotate%28317%29%20scale%281.04%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28146%20-19%29%20rotate%28227%29%20scale%280.90%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28146%20221%29%20rotate%28227%29%20scale%280.90%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28168%2021%29%20rotate%2881%29%20scale%280.92%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28168%20261%29%20rotate%2881%29%20scale%280.92%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28185%2055%29%20rotate%2886%29%20scale%280.93%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28173%20105%29%20rotate%28292%29%20scale%280.83%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28195%20139%29%20rotate%28106%29%20scale%280.84%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28166%20182%29%20rotate%28304%29%20scale%281.04%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28186%20-25%29%20rotate%28251%29%20scale%281.00%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28186%20215%29%20rotate%28251%29%20scale%281.00%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28208%2015%29%20rotate%28270%29%20scale%280.90%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28208%20255%29%20rotate%28270%29%20scale%280.90%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28-5%2062%29%20rotate%28102%29%20scale%280.97%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28235%2062%29%20rotate%28102%29%20scale%280.97%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28207%2099%29%20rotate%2818%29%20scale%280.88%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28-11%20141%29%20rotate%28219%29%20scale%281.09%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28229%20141%29%20rotate%28219%29%20scale%281.09%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28210%20175%29%20rotate%28130%29%20scale%280.89%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28-10%20-17%29%20rotate%28213%29%20scale%281.10%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28-10%20223%29%20rotate%28213%29%20scale%281.10%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28230%20-17%29%20rotate%28213%29%20scale%281.10%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28230%20223%29%20rotate%28213%29%20scale%281.10%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23d93a98%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233a1526%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --leopard-lilac: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%3E%3Crect%20width%3D%27240%27%20height%3D%27240%27%20fill%3D%27%23e4c9fa%27/%3E%3Cg%20transform%3D%27translate%2810%2019%29%20rotate%2870%29%20scale%280.87%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2810%20259%29%20rotate%2870%29%20scale%280.87%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28250%2019%29%20rotate%2870%29%20scale%280.87%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28250%20259%29%20rotate%2870%29%20scale%280.87%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2832%2058%29%20rotate%28237%29%20scale%281.11%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%286%20101%29%20rotate%28315%29%20scale%281.05%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28246%20101%29%20rotate%28315%29%20scale%281.05%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2832%20137%29%20rotate%28231%29%20scale%281.13%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%289%20177%29%20rotate%2826%29%20scale%280.84%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28249%20177%29%20rotate%2826%29%20scale%280.84%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2830%20-16%29%20rotate%28302%29%20scale%280.82%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2830%20224%29%20rotate%28302%29%20scale%280.82%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2852%2023%29%20rotate%2852%29%20scale%281.12%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2852%20263%29%20rotate%2852%29%20scale%281.12%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2867%2057%29%20rotate%28215%29%20scale%281.11%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2853%20104%29%20rotate%28203%29%20scale%280.90%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2873%20137%29%20rotate%282%29%20scale%281.11%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2846%20179%29%20rotate%28251%29%20scale%280.85%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2867%20-18%29%20rotate%2857%29%20scale%281.14%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2867%20222%29%20rotate%2857%29%20scale%281.14%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2885%2023%29%20rotate%28101%29%20scale%281.11%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2885%20263%29%20rotate%28101%29%20scale%281.11%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28107%2055%29%20rotate%2842%29%20scale%280.85%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2894%20100%29%20rotate%28293%29%20scale%280.97%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28114%20139%29%20rotate%28203%29%20scale%280.87%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2893%20182%29%20rotate%2874%29%20scale%280.86%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28111%20-15%29%20rotate%2827%29%20scale%280.89%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28111%20225%29%20rotate%2827%29%20scale%280.89%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28132%2024%29%20rotate%28137%29%20scale%281.06%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28132%20264%29%20rotate%28137%29%20scale%281.06%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28151%2055%29%20rotate%28206%29%20scale%281.13%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28127%20101%29%20rotate%2822%29%20scale%281.06%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28153%20140%29%20rotate%28289%29%20scale%281.07%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28126%20178%29%20rotate%28299%29%20scale%280.93%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28147%20-23%29%20rotate%28294%29%20scale%281.06%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28147%20217%29%20rotate%28294%29%20scale%281.06%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28169%2021%29%20rotate%280%29%20scale%280.95%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28169%20261%29%20rotate%280%29%20scale%280.95%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28187%2059%29%20rotate%28166%29%20scale%281.09%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28168%2098%29%20rotate%28264%29%20scale%281.07%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28185%20143%29%20rotate%28219%29%20scale%280.97%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28172%20177%29%20rotate%2833%29%20scale%280.95%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28187%20-15%29%20rotate%28205%29%20scale%280.98%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28187%20225%29%20rotate%28205%29%20scale%280.98%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28215%2021%29%20rotate%2871%29%20scale%281.03%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28215%20261%29%20rotate%2871%29%20scale%281.03%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28-13%2063%29%20rotate%28132%29%20scale%280.81%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28227%2063%29%20rotate%28132%29%20scale%280.81%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28214%20103%29%20rotate%28134%29%20scale%281.13%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28-5%20141%29%20rotate%286%29%20scale%280.82%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28235%20141%29%20rotate%286%29%20scale%280.82%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28210%20183%29%20rotate%28150%29%20scale%281.01%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28-5%20-21%29%20rotate%2872%29%20scale%280.97%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28-5%20219%29%20rotate%2872%29%20scale%280.97%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28235%20-21%29%20rotate%2872%29%20scale%280.97%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28235%20219%29%20rotate%2872%29%20scale%280.97%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23a978d8%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --leopard-cream: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%3E%3Crect%20width%3D%27240%27%20height%3D%27240%27%20fill%3D%27%23fff0d9%27/%3E%3Cg%20transform%3D%27translate%2815%2024%29%20rotate%2828%29%20scale%280.83%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2815%20264%29%20rotate%2828%29%20scale%280.83%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28255%2024%29%20rotate%2828%29%20scale%280.83%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28255%20264%29%20rotate%2828%29%20scale%280.83%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2829%2057%29%20rotate%28342%29%20scale%281.10%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%288%2097%29%20rotate%2818%29%20scale%281.00%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28248%2097%29%20rotate%2818%29%20scale%281.00%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2827%20139%29%20rotate%28201%29%20scale%281.08%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2814%20180%29%20rotate%28190%29%20scale%280.99%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28254%20180%29%20rotate%28190%29%20scale%280.99%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2829%20-22%29%20rotate%2818%29%20scale%281.10%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2829%20218%29%20rotate%2818%29%20scale%281.10%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2849%2024%29%20rotate%28194%29%20scale%280.95%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2849%20264%29%20rotate%28194%29%20scale%280.95%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2874%2057%29%20rotate%2890%29%20scale%280.88%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2845%2098%29%20rotate%2869%29%20scale%280.98%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2869%20140%29%20rotate%28286%29%20scale%280.86%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2854%20183%29%20rotate%28268%29%20scale%281.12%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2873%20-17%29%20rotate%28181%29%20scale%280.93%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2873%20223%29%20rotate%28181%29%20scale%280.93%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2894%2019%29%20rotate%28204%29%20scale%281.05%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2894%20259%29%20rotate%28204%29%20scale%281.05%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28110%2060%29%20rotate%28250%29%20scale%280.90%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2890%20100%29%20rotate%28181%29%20scale%281.03%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28110%20144%29%20rotate%28179%29%20scale%281.00%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%2894%20182%29%20rotate%28249%29%20scale%281.03%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28114%20-17%29%20rotate%2885%29%20scale%281.11%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28114%20223%29%20rotate%2885%29%20scale%281.11%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28131%2023%29%20rotate%28245%29%20scale%280.91%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28131%20263%29%20rotate%28245%29%20scale%280.91%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28155%2062%29%20rotate%28258%29%20scale%281.00%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28130%20101%29%20rotate%28208%29%20scale%280.91%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28147%20140%29%20rotate%28350%29%20scale%281.02%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28126%20183%29%20rotate%284%29%20scale%281.12%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28147%20-18%29%20rotate%2830%29%20scale%281.00%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28147%20222%29%20rotate%2830%29%20scale%281.00%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28165%2021%29%20rotate%28349%29%20scale%281.11%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28165%20261%29%20rotate%28349%29%20scale%281.11%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28186%2060%29%20rotate%28136%29%20scale%280.89%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28167%20104%29%20rotate%28216%29%20scale%281.11%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28193%20136%29%20rotate%28184%29%20scale%280.86%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28172%20176%29%20rotate%2834%29%20scale%280.81%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28192%20-25%29%20rotate%28130%29%20scale%280.84%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28192%20215%29%20rotate%28130%29%20scale%280.84%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28214%2022%29%20rotate%28267%29%20scale%281.04%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28214%20262%29%20rotate%28267%29%20scale%281.04%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28-11%2055%29%20rotate%28126%29%20scale%280.85%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28229%2055%29%20rotate%28126%29%20scale%280.85%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28205%2098%29%20rotate%28315%29%20scale%281.02%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28-8%20138%29%20rotate%28250%29%20scale%280.81%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28232%20138%29%20rotate%28250%29%20scale%280.81%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28209%20183%29%20rotate%2823%29%20scale%281.12%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28-7%20-16%29%20rotate%2878%29%20scale%280.97%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28-7%20224%29%20rotate%2878%29%20scale%280.97%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28233%20-16%29%20rotate%2878%29%20scale%280.97%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28233%20224%29%20rotate%2878%29%20scale%280.97%29%27%3E%3Cellipse%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23c98a66%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235a3128%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-12-3Q-10-11-1-12%27/%3E%3Cpath%20d%3D%27M7-10Q14-4%2011%205%27/%3E%3Cpath%20d%3D%27M4%2011Q-6%2013-11%206%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --glitter:
+    radial-gradient(circle, #fff 0 1.2px, transparent 2px),
+    radial-gradient(circle, #fff 0 0.8px, transparent 1.6px),
+    radial-gradient(circle, #ff8fd0 0 1px, transparent 2px);
+}
+
+/* ---------- 1. Space between Pofé and Closet ---------- */
+
+.hero h1 {
+  column-gap: 34px;
+}
+
+.hero-closet {
+  margin-left: 0;
+}
+
+.brand-closet {
+  margin-left: 18px;
+}
+
+/* ---------- 2. Leopard and glitter background ---------- */
+
+.site {
+  background-color: #ffb8de;
+  background-image: var(--glitter), var(--leopard-pink);
+  background-size: 37px 41px, 53px 47px, 67px 71px, 240px 240px;
+  background-position: 0 0, 19px 23px, 31px 11px, 0 0;
+}
+
+/* soft cream glow keeps the text readable over the print */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(ellipse 52% 70% at 24% 55%, var(--cream) 55%, transparent 100%),
+    rgba(255, 224, 240, 0.55);
+}
+
+@keyframes twinkle {
+  50% { opacity: 0.35; transform: scale(0.75) rotate(20deg); }
+}
+
+.background-glitter {
+  color: #fff;
+  text-shadow: 0 0 8px #fff, 0 0 18px var(--hot-pink), 2px 2px 0 var(--hot-pink);
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+.magazine-divider {
+  background-color: var(--dark-brown);
+  background-image: var(--glitter);
+  background-size: 23px 19px, 31px 29px, 41px 37px;
+}
+
+/* ---------- Headings ---------- */
+
+.section-heading {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 110px;
+  padding: 24px 40px;
+  background: var(--cream);
+  border: 3px solid var(--brown);
+  border-radius: 40px;
+  outline: 3px dashed var(--hot-pink);
+  outline-offset: 6px;
+  box-shadow: 0 0 30px #fff;
+}
+
+.section-heading h2,
+.contact-card h2 {
+  font-family: 'Mochiy Pop One', sans-serif;
+  font-size: clamp(24px, 3.4vw, 40px);
+  color: var(--hot-pink);
+  text-shadow: 2px 2px 0 #fff, 4px 4px 0 var(--brown);
+}
+
+.section-heading p {
+  margin-bottom: 0;
+}
+
+/* ---------- 3. Cat shaped boxes ---------- */
+
+.feature-grid {
+  gap: 90px 56px;
+}
+
+.feature-card {
+  --fur: #ffc4e3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: visible;
+  min-height: 420px;
+  padding: 24px 30px 44px;
+  border: 3px solid var(--brown);
+  border-radius: 46% 46% 42% 42% / 26% 26% 22% 22%;
+  background: var(--fur);
+  box-shadow: none;
+  /* drop-shadow follows the ears too */
+  filter: drop-shadow(7px 8px 0 var(--brown));
+}
+
+.feature-card:hover {
+  box-shadow: none;
+  transform: translateY(-8px) rotate(-1.5deg);
+}
+
+/* ears */
+.feature-card::before,
+.feature-card::after {
+  content: "";
+  position: absolute;
+  top: -55px;
+  width: 36%;
+  height: 92px;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.feature-card::before {
+  left: 3%;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2080%27%3E%3Cg%3E%3Cpath%20d%3D%27M2%2080Q4%2022%2020%204Q25%200%2032%204Q70%2028%2098%2080%27%20fill%3D%27%23ffc4e3%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%273%27/%3E%3Cpath%20d%3D%27M17%2072Q18%2036%2026%2022Q52%2040%2070%2072Z%27%20fill%3D%27%23ff5bb4%27/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.feature-card::after {
+  right: 3%;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2080%27%3E%3Cg%20transform%3D%27matrix%28-1%200%200%201%20100%200%29%27%3E%3Cpath%20d%3D%27M2%2080Q4%2022%2020%204Q25%200%2032%204Q70%2028%2098%2080%27%20fill%3D%27%23ffc4e3%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%273%27/%3E%3Cpath%20d%3D%27M17%2072Q18%2036%2026%2022Q52%2040%2070%2072Z%27%20fill%3D%27%23ff5bb4%27/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.outfit-card { --fur: #e7cafa; }
+.outfit-card::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2080%27%3E%3Cg%3E%3Cpath%20d%3D%27M2%2080Q4%2022%2020%204Q25%200%2032%204Q70%2028%2098%2080%27%20fill%3D%27%23e7cafa%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%273%27/%3E%3Cpath%20d%3D%27M17%2072Q18%2036%2026%2022Q52%2040%2070%2072Z%27%20fill%3D%27%23a978d8%27/%3E%3C/g%3E%3C/svg%3E"); }
+.outfit-card::after { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2080%27%3E%3Cg%20transform%3D%27matrix%28-1%200%200%201%20100%200%29%27%3E%3Cpath%20d%3D%27M2%2080Q4%2022%2020%204Q25%200%2032%204Q70%2028%2098%2080%27%20fill%3D%27%23e7cafa%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%273%27/%3E%3Cpath%20d%3D%27M17%2072Q18%2036%2026%2022Q52%2040%2070%2072Z%27%20fill%3D%27%23a978d8%27/%3E%3C/g%3E%3C/svg%3E"); }
+
+.try-card { --fur: #fff0c8; }
+.try-card::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2080%27%3E%3Cg%3E%3Cpath%20d%3D%27M2%2080Q4%2022%2020%204Q25%200%2032%204Q70%2028%2098%2080%27%20fill%3D%27%23fff0c8%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%273%27/%3E%3Cpath%20d%3D%27M17%2072Q18%2036%2026%2022Q52%2040%2070%2072Z%27%20fill%3D%27%23c98a66%27/%3E%3C/g%3E%3C/svg%3E"); }
+.try-card::after { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2080%27%3E%3Cg%20transform%3D%27matrix%28-1%200%200%201%20100%200%29%27%3E%3Cpath%20d%3D%27M2%2080Q4%2022%2020%204Q25%200%2032%204Q70%2028%2098%2080%27%20fill%3D%27%23fff0c8%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%273%27/%3E%3Cpath%20d%3D%27M17%2072Q18%2036%2026%2022Q52%2040%2070%2072Z%27%20fill%3D%27%23c98a66%27/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* whiskers */
+.whiskers {
+  position: absolute;
+  top: 27%;
+  width: 46px;
+  height: 46px;
+  pointer-events: none;
+}
+
+.whiskers::before,
+.whiskers::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--brown);
+}
+
+.whiskers::before { top: 10px; transform: rotate(10deg); }
+.whiskers::after { top: 30px; transform: rotate(-10deg); }
+.whiskers-left { left: -24px; }
+.whiskers-right { right: -24px; }
+
+.card-number {
+  position: relative;
+  z-index: 1;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1.5px solid var(--brown);
+}
+
+.feature-icon {
+  margin-top: 22px;
+  font-size: 30px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--dark-brown);
+  text-shadow: 2px 2px 0 #fff;
+}
+
+.feature-card h3 {
+  font-family: 'Mochiy Pop One', sans-serif;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.feature-card p {
+  margin-top: 0;
+}
+
+.card-link {
+  margin-top: auto;
+  border-radius: 30px;
+  padding: 12px 20px;
+  background-color: var(--dark-brown);
+  background-image: var(--glitter);
+  background-size: 17px 13px, 23px 19px, 29px 31px;
+}
+
+.card-decoration {
+  right: -6px;
+  bottom: -8px;
+  font-size: 54px;
+  opacity: 1;
+}
+
+/* ---------- 4. Instagram and support ---------- */
+
+.contact-section {
+  padding: 20px 6% 85px;
+}
+
+.contact-card {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 34px 28px;
+  text-align: center;
+  background: var(--cream);
+  border: 14px solid transparent;
+  border-radius: 36px;
+  background:
+    linear-gradient(var(--cream), var(--cream)) padding-box,
+    var(--leopard-lilac) border-box;
+  box-shadow: 0 0 0 3px var(--brown), 8px 10px 0 3px var(--brown);
+}
+
+.contact-card h2 {
+  margin: 14px 0;
+}
+
+.contact-card p {
+  color: var(--chocolate);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.contact-link {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 250px;
+  padding: 15px 24px;
+  border-radius: 40px;
+  border: 2px solid var(--brown);
+  background: var(--hot-pink);
+  color: #fff;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  box-shadow: 4px 5px 0 var(--brown);
+}
+
+.contact-link + .contact-link {
+  background: var(--chocolate);
+}
+
+.contact-link small {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.footer {
+  background-image: var(--glitter);
+  background-size: 23px 19px, 31px 29px, 41px 37px;
+}
+
+@media (max-width: 900px) {
+  .hero::before {
+    background:
+      linear-gradient(var(--cream) 0 48%, rgba(255, 224, 240, 0.55) 75%);
+  }
+
+  .feature-grid {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero h1 { column-gap: 24px; }
+  .brand-closet { margin-left: 14px; }
+  .section-heading { padding: 20px; }
+  .contact-link { min-width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background-glitter,
+  .star-sparkle { animation: none; }
+}
+
+/* readability: keep glitter off small text and soften the print */
+.card-link {
+  background-image: none;
+}
+
+.magazine-divider,
+.footer {
+  background-size: 83px 71px, 97px 89px, 113px 101px;
+}
+
+.site {
+  background-image: var(--glitter), linear-gradient(rgba(255, 196, 228, 0.3), rgba(255, 196, 228, 0.3)), var(--leopard-pink);
+  background-size: 37px 41px, 53px 47px, 67px 71px, auto, 200px 200px;
+  background-position: 0 0, 19px 23px, 31px 11px, 0 0, 0 0;
+}
+
+/* plain pink wash behind the intro, no cream patch */
+.hero::before {
+  background: rgba(255, 224, 240, 0.72);
+}
+
+.hero-copy .eyebrow,
+.hero-copy .hero-description,
+.hero-copy .hero-footnote {
+  text-shadow: 0 0 4px #fff, 0 0 8px #fff, 0 0 12px #fff;
+}
+
+/* ---------- Cursor glitter ---------- */
+
+.cursor-glitter {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  translate: -50% -50%;
+  /* four point sparkle */
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: glitter-fall 0.8s ease-out forwards;
+}
+
+@keyframes glitter-fall {
+  from {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(28px) scale(0.2) rotate(120deg);
+  }
+}
+
+/* ---------- Heart music menu ---------- */
+
+.heart-player {
+  position: fixed;
+  left: 50%;
+  bottom: 10px;
+  z-index: 50;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.heart-menu {
+  width: min(400px, calc(100vw - 8px));
+  height: 380px;
+  padding-top: 68px;
+  text-align: center;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M50%2098C20%2078%201%2058%201%2032C1%2014%2013%202%2028%202C39%202%2047%209%2050%2017C53%209%2061%202%2072%202C87%202%2099%2014%2099%2032C99%2058%2080%2078%2050%2098Z%27%20fill%3D%27%23ffb2dc%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%271%27/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  filter: drop-shadow(5px 6px 0 rgba(69, 32, 47, 0.8));
+}
+
+.heart-title {
+  margin: 0 0 8px;
+  font-family: 'Mochiy Pop One', sans-serif;
+  font-size: 15px;
+}
+
+.heart-search {
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.heart-help {
+  margin: 6px 0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.heart-form {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: 74%;
+  margin: 0 auto;
+}
+
+.heart-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 9px 12px;
+  border: 2px solid var(--brown);
+  border-radius: 20px;
+  font: inherit;
+  font-size: 12px;
+}
+
+.heart-form button,
+.heart-toggle {
+  cursor: pointer;
+  border: 2px solid var(--brown);
+  background: var(--hot-pink);
+  color: #fff;
+  font-weight: 800;
+}
+
+.heart-form button {
+  padding: 0 14px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.heart-error {
+  min-height: 14px;
+  margin: 4px 0;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.heart-spotify {
+  width: 62%;
+  height: 80px;
+  margin: 0 auto;
+}
+
+/* small heart button */
+.heart-toggle {
+  width: 68px;
+  height: 62px;
+  border: 0;
+  padding-bottom: 8px;
+  font-size: 22px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M50%2098C20%2078%201%2058%201%2032C1%2014%2013%202%2028%202C39%202%2047%209%2050%2017C53%209%2061%202%2072%202C87%202%2099%2014%2099%2032C99%2058%2080%2078%2050%2098Z%27%20fill%3D%27%23e91e8b%27%20stroke%3D%27%2345202f%27%20stroke-width%3D%275%27/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  filter: drop-shadow(3px 4px 0 rgba(69, 32, 47, 0.8));
+}
+
+.heart-player.is-closed .heart-menu {
+  position: absolute;
+  bottom: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Taller heart while a playlist is playing ---------- */
+.heart-help {
+  padding: 0 28px;
+}
+
+.heart-menu:has(iframe[height="152"]) {
+  height: 460px;
+  padding-top: 90px;
+}

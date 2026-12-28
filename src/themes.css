@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&family=VT323&family=UnifrakturMaguntia&family=Cinzel:wght@700;900&family=Parisienne&family=Bungee&family=Audiowide&family=Dancing+Script:wght@700&family=Gaegu:wght@700&family=Nunito:wght@800;900&family=Oswald:wght@700&family=Metal+Mania&display=swap');
+
+/* ---------- The Themes button and menu ---------- */
+.theme-menu {
+  position: fixed;
+  right: 12px;
+  bottom: 16px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.theme-menu > * { pointer-events: auto; }
+
+.theme-toggle,
+.theme-reset {
+  cursor: pointer;
+  border: 2px solid var(--ink, #45202f);
+  border-radius: 30px;
+  background: var(--accent, #e91e8b);
+  color: var(--on-accent, #fff);
+  box-shadow: 3px 4px 0 var(--ink, #45202f);
+  font: 800 11px 'DM Sans', sans-serif;
+  letter-spacing: 1px;
+  padding: 12px 16px;
+}
+
+.theme-panel {
+  width: min(350px, calc(100vw - 24px));
+  max-height: calc(100vh - 100px);
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  padding: 18px;
+  background: var(--surface, #fff3e5);
+  color: var(--ink, #45202f);
+  border: 3px solid var(--ink, #45202f);
+  border-radius: 22px;
+  box-shadow: 6px 7px 0 var(--ink, #45202f);
+}
+
+.theme-panel h2 { margin: 0; font: 900 15px 'DM Sans', sans-serif; letter-spacing: 1.5px; }
+.theme-panel h3 { margin: 16px 0 8px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.theme-tile {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  padding: 5px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: 700 10px 'DM Sans', sans-serif;
+}
+
+.theme-tile[aria-pressed="true"] { border-color: var(--accent, #e91e8b); }
+
+.theme-preview {
+  width: 100%;
+  height: 42px;
+  border-radius: 8px;
+  border: 1.5px solid var(--ink, #45202f);
+  background-size: 90px;
+}
+
+.theme-reset { margin-top: 16px; width: 100%; }
+
+/* ---------- Everything below only applies when a new look is picked ---------- */
+
+html[data-skin] body { background: var(--page); color: var(--ink); }
+
+html[data-skin] .site {
+  background-color: var(--page);
+  background-image: var(--pattern);
+  background-size: auto;
+  background-position: 0 0;
+}
+
+html[data-skin] .stk { filter: var(--sticker-filter); }
+
+/* top bar, divider, footer */
+html[data-skin] :is(.topbar, .magazine-divider, .footer) {
+  background-color: var(--bar);
+  color: var(--bar-text);
+  border-color: var(--accent);
+}
+html[data-skin] :is(.edition, .navigation a:hover, .magazine-divider span) { color: var(--bar-text); }
+html[data-skin] .brand-script { color: var(--bar-text); font-family: var(--logo-font); text-shadow: 3px 3px 0 var(--accent); }
+html[data-skin] .brand-heart { color: var(--accent); }
+
+/* intro */
+html[data-skin] .hero::before { background: color-mix(in srgb, var(--surface) 80%, transparent); }
+html[data-skin] .hero-copy :is(.eyebrow, .hero-description, .hero-footnote) { color: var(--ink); text-shadow: none; }
+html[data-skin] .hero-pofe {
+  font-family: var(--logo-font);
+  color: var(--accent);
+  letter-spacing: 0;
+  text-shadow: 3px 3px 0 var(--surface), 6px 6px 0 var(--ink);
+}
+html[data-skin] .hero-closet { color: var(--ink); font-family: var(--head-font); letter-spacing: 0; }
+html[data-skin] :is(.girl-tagline, .mini-caption) {
+  background: var(--card1);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 4px 5px 0 var(--ink);
+}
+html[data-skin] .hero-button { background: var(--accent); color: var(--on-accent); border-color: var(--ink); box-shadow: 5px 6px 0 var(--ink); }
+
+/* mascot area */
+html[data-skin] .big-star {
+  color: var(--card2);
+  -webkit-text-stroke-color: var(--ink);
+  text-shadow: 9px 10px 0 var(--accent), 15px 17px 0 var(--ink);
+  filter: none;
+}
+html[data-skin] .mascot-image { filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 17px var(--accent)); }
+html[data-skin] .thought-bubble,
+html[data-skin] .thought-bubble::before,
+html[data-skin] .thought-bubble::after { background: var(--surface); border-color: var(--ink); color: var(--ink); }
+html[data-skin] .thought-bubble { box-shadow: 5px 6px 0 var(--accent); }
+
+/* headings */
+html[data-skin] .section-heading { background: var(--surface); border-color: var(--ink); outline-color: var(--accent); box-shadow: none; }
+html[data-skin] :is(.section-heading h2, .contact-card h2) {
+  font-family: var(--head-font);
+  color: var(--accent);
+  text-shadow: 2px 2px 0 var(--surface);
+}
+html[data-skin] :is(.section-heading p, .contact-card p) { color: var(--ink); }
+html[data-skin] .section-kicker { color: var(--accent); }
+
+/* cat boxes */
+html[data-skin] .feature-card { background: var(--fur); border-color: var(--ink); filter: drop-shadow(7px 8px 0 var(--ink)); }
+html[data-skin] .closet-card { --fur: var(--card1); }
+html[data-skin] .outfit-card { --fur: var(--card2); }
+html[data-skin] .try-card { --fur: var(--card3); }
+html[data-skin] .closet-card::before { background-image: var(--ear-left1); }
+html[data-skin] .closet-card::after { background-image: var(--ear-right1); }
+html[data-skin] .outfit-card::before { background-image: var(--ear-left2); }
+html[data-skin] .outfit-card::after { background-image: var(--ear-right2); }
+html[data-skin] .try-card::before { background-image: var(--ear-left3); }
+html[data-skin] .try-card::after { background-image: var(--ear-right3); }
+html[data-skin] .whiskers::before,
+html[data-skin] .whiskers::after { background: var(--ink); }
+html[data-skin] .feature-card :is(h3, p, .feature-icon) { color: var(--ink); text-shadow: none; }
+html[data-skin] .feature-card h3 { font-family: var(--head-font); }
+html[data-skin] .card-number { background: var(--surface); color: var(--ink); border-color: var(--ink); }
+html[data-skin] .card-link { background-color: var(--bar); color: var(--bar-text); }
+
+/* contact */
+html[data-skin] .contact-card {
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--pattern) border-box;
+  box-shadow: 0 0 0 3px var(--ink), 8px 10px 0 3px var(--ink);
+}
+html[data-skin] .contact-link { background: var(--accent); color: var(--on-accent); border-color: var(--ink); box-shadow: 4px 5px 0 var(--ink); }
+html[data-skin] .contact-link + .contact-link { background: var(--bar); color: var(--bar-text); }
+
+/* music menu */
+html[data-skin] .heart-menu { background-image: var(--heart-menu); color: var(--ink); }
+html[data-skin] .heart-toggle { background-image: var(--heart-button); color: var(--on-accent); }
+html[data-skin] .heart-form input { background: var(--surface); color: var(--ink); border-color: var(--ink); }
+html[data-skin] .heart-form button { background: var(--accent); color: var(--on-accent); border-color: var(--ink); }
+
+/* falling cursor glitter */
+html[data-skin] .cursor-glitter:nth-of-type(odd) { background: var(--accent) !important; }
+html[data-skin] .cursor-glitter:nth-of-type(even) { background: var(--accent2) !important; }
