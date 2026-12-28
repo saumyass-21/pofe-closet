@@ -3,6 +3,7 @@ import "./App.css";
 import "./stickers.css";
 import mascot from "./assets/pofee.webp";
 import ThemeMenu from "./ThemeMenu.jsx";
+import ColourChat from "./ColourChat.jsx";
 import "./gyaru.css"; // magazine cover look for the original design
 
 // The song every visitor starts with: NewJeans, "Attention (250 Remix) (Instrumental)"
@@ -520,6 +521,7 @@ function App() {
 
       {/* Themes menu */}
       <ThemeMenu />
+      <ColourChat />
     </main>
   );
 }
