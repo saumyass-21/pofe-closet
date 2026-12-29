@@ -103,6 +103,25 @@ const PIECES = {
   Bag: ["Accessories", "Bag"], Scarf: ["Accessories", "Scarf"],
 };
 let segmenter;
+let namer;
+
+// the splitter calls every upper garment a "top", so a second model checks for jackets
+async function looksLikeJacket(image) {
+  const { pipeline } = await import("@huggingface/transformers");
+  namer ||= pipeline("zero-shot-image-classification", "Xenova/clip-vit-base-patch32").catch((error) => {
+    namer = undefined;
+    throw error;
+  });
+  const piece = await toCanvas(await trim(image), 448);
+  const context = piece.getContext("2d");
+  context.globalCompositeOperation = "destination-over"; // white behind the cutout
+  context.fillStyle = "#fff";
+  context.fillRect(0, 0, piece.width, piece.height);
+  const outer = ["a jacket", "a coat", "a blazer", "a cardigan", "a zip-up hoodie"];
+  const inner = ["a t-shirt", "a shirt", "a blouse", "a tank top", "a sweater"];
+  const [best] = await (await namer)(piece.toDataURL("image/jpeg", 0.92), [...outer, ...inner]);
+  return outer.includes(best.label);
+}
 
 export async function splitOutfit(file) {
   const { pipeline } = await import("@huggingface/transformers");
@@ -138,6 +157,12 @@ export async function splitOutfit(file) {
     canvas.height = height;
     canvas.getContext("2d").putImageData(cut, 0, 0);
     found.push({ name, category, image: await toPng(canvas), original, keep: count > width * height * 0.01 });
+  }
+  const top = found.find((piece) => piece.name === "Top");
+  if (top) {
+    // if this check fails the piece simply stays a top
+    const jacket = await looksLikeJacket(top.image).catch(() => false);
+    if (jacket) Object.assign(top, { name: "Jacket", category: "Jackets" });
   }
   return { pieces: found, original };
 }
