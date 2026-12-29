@@ -4,6 +4,7 @@ import "./stickers.css";
 import mascot from "./assets/pofee.webp";
 import ThemeMenu from "./ThemeMenu.jsx";
 import ColourChat from "./ColourChat.jsx";
+import MyCloset from "./MyCloset.jsx";
 import "./gyaru.css"; // magazine cover look for the original design
 
 // The song every visitor starts with: NewJeans, "Attention (250 Remix) (Instrumental)"
@@ -248,6 +249,9 @@ function App() {
     let last = 0;
 
     function sprinkle(event) {
+      // no glitter while touching up a photo
+      if (event.target.closest?.(".touch-up")) return;
+
       // one burst every 35ms, so the page stays fast
       if (event.timeStamp - last < 35) return;
       last = event.timeStamp;
@@ -522,6 +526,7 @@ function App() {
       {/* Themes menu */}
       <ThemeMenu />
       <ColourChat />
+      <MyCloset />
     </main>
   );
 }
