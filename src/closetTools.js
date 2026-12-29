@@ -105,8 +105,8 @@ const PIECES = {
 let segmenter;
 let namer;
 
-// the splitter calls every upper garment a "top", so a second model checks for jackets
-async function looksLikeJacket(image) {
+// asks a small vision model which description fits the piece best
+async function classify(image, labels) {
   const { pipeline } = await import("@huggingface/transformers");
   namer ||= pipeline("zero-shot-image-classification", "Xenova/clip-vit-base-patch32").catch((error) => {
     namer = undefined;
@@ -117,10 +117,22 @@ async function looksLikeJacket(image) {
   context.globalCompositeOperation = "destination-over"; // white behind the cutout
   context.fillStyle = "#fff";
   context.fillRect(0, 0, piece.width, piece.height);
+  const [best] = await (await namer)(piece.toDataURL("image/jpeg", 0.92), labels);
+  return best.label;
+}
+
+// the splitter calls every upper garment a "top", so jackets are checked separately
+async function looksLikeJacket(image) {
   const outer = ["a jacket", "a coat", "a blazer", "a cardigan", "a zip-up hoodie"];
   const inner = ["a t-shirt", "a shirt", "a blouse", "a tank top", "a sweater"];
-  const [best] = await (await namer)(piece.toDataURL("image/jpeg", 0.92), [...outer, ...inner]);
-  return outer.includes(best.label);
+  return outer.includes(await classify(image, [...outer, ...inner]));
+}
+
+const STYLES = { casual: "casual everyday clothing", dressy: "elegant formal clothing", sporty: "sporty athletic clothing", edgy: "edgy streetwear clothing", girly: "cute feminine clothing" };
+
+export async function styleOf(image) {
+  const label = await classify(image, Object.values(STYLES));
+  return Object.keys(STYLES).find((key) => STYLES[key] === label);
 }
 
 export async function splitOutfit(file) {

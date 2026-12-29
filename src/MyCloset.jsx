@@ -1,24 +1,17 @@
 import { useEffect, useState } from "react";
 import { CATEGORIES, cutOut, deleteItem, loadItems, saveItem, splitOutfit, trim } from "./closetTools.js";
 import TouchUp, { TapPick } from "./TouchUp.jsx";
+import { SEASONS, seasonsOf } from "./outfitLogic.js";
 import "./myCloset.css";
 
-// a saved spot that is now outside its box is ignored, so the piece returns to its normal place
-function keepInside(figure) {
-  if (!figure?.classList.contains("movable") || !figure.isConnected) return;
-  const card = figure.closest(".contact-card").getBoundingClientRect();
-  const box = figure.getBoundingClientRect();
-  if (box.left < card.left || box.right > card.right || box.top < card.top || box.bottom > card.bottom) figure.style.translate = "none";
-}
-
-function Picture({ blob, alt }) {
+export function Picture({ blob, alt }) {
   const [url, setUrl] = useState();
   useEffect(() => {
     const next = URL.createObjectURL(blob);
     setUrl(next);
     return () => URL.revokeObjectURL(next);
   }, [blob]);
-  return url ? <img src={url} alt={alt} onLoad={(e) => { const figure = e.target.closest("figure"); setTimeout(() => keepInside(figure), 400); /* once the boxes have their height */ }} /> : null;
+  return url ? <img src={url} alt={alt} draggable="false" /> : null;
 }
 
 export default function MyCloset() {
@@ -32,6 +25,8 @@ export default function MyCloset() {
   const [fixing, setFixing] = useState(null); // index of the piece being touched up
 
   const [editing, setEditing] = useState(false);
+  const [bySeason, setBySeason] = useState(false);
+  const [choosing, setChoosing] = useState(""); // season column being added to
 
   useEffect(() => {
     const follow = () => setOpen(location.hash === "#closet");
@@ -81,33 +76,45 @@ export default function MyCloset() {
   const change = (index, update) => setFound(found.map((piece, i) => (i === index ? { ...piece, ...update } : piece)));
   const busy = status.endsWith("…") || status.endsWith("longer.");
 
+  // each accessory keeps a fixed spot in its box: x is a share of the width, y is pixels from the top
+  useEffect(() => {
+    const loose = items.filter((item) => item.category === "Accessories" && !item.spot);
+    if (!loose.length) return;
+    const taken = items.filter((item) => item.category === "Accessories" && item.spot).map((item) => item.spot);
+    const placed = new Map();
+    for (const item of loose) {
+      let n = 0;
+      const slot = () => ({ x: n % 2, y: Math.floor(n / 2) * 76 });
+      while (taken.some((spot) => Math.abs(spot.x - slot().x) < 0.5 && Math.abs(spot.y - slot().y) < 50)) n++;
+      taken.push(slot());
+      placed.set(item.id, { ...item, spot: slot() });
+    }
+    setItems((all) => all.map((item) => placed.get(item.id) || item));
+    Promise.all([...placed.values()].map(saveItem)).catch(() => setStatus("Couldn't save positions."));
+  }, [items]);
+
   if (!open) return null;
 
   const of = (name) => items.filter((item) => item.category === name);
-  // accessories can be dragged around inside their own box; phones and wide screens keep their own spots
-  const layout = () => (window.innerWidth <= 760 ? "side-phone" : "side-wide");
-
   function drag(event, item) {
-    if (editing || event.button !== 0) return;
+    if (editing || !item.spot || event.button !== 0) return;
     const figure = event.currentTarget;
-    const [x, y] = figure.style.translate === "none" ? [0, 0] : item.pos?.[layout()] || [0, 0];
+    const area = figure.parentElement.getBoundingClientRect();
     const box = figure.getBoundingClientRect();
-    const start = [event.clientX, event.clientY];
-    const area = figure.closest(".contact-card").getBoundingClientRect();
-    const inset = 20; // keeps pieces clear of the theme's frame
-    const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
-    let next = [x, y];
+    const grab = [event.clientX - box.left, event.clientY - box.top];
+    const clamp = (value, high) => Math.max(0, Math.min(high, value));
+    let spot = item.spot;
     const move = (e) => {
-      const dx = clamp(e.clientX - start[0], area.left + inset - box.left, area.right - inset - box.right);
-      const dy = clamp(e.clientY - start[1], area.top + inset - box.top, area.bottom - inset - box.bottom);
-      next = [x + dx, y + dy];
-      figure.style.translate = `${next[0]}px ${next[1]}px`;
+      const free = area.width - box.width;
+      spot = { x: clamp(e.clientX - grab[0] - area.left, free) / free, y: clamp(e.clientY - grab[1] - area.top, area.height - box.height) };
+      figure.style.left = `calc((100% - 60px) * ${spot.x})`;
+      figure.style.top = `${spot.y}px`;
     };
     const stop = () => {
       figure.removeEventListener("pointermove", move);
       figure.removeEventListener("pointerup", stop);
       figure.removeEventListener("pointercancel", stop);
-      const moved = { ...item, pos: { ...item.pos, [layout()]: next } };
+      const moved = { ...item, spot };
       setItems((all) => all.map((other) => (other.id === item.id ? moved : other)));
       saveItem(moved).catch(() => setStatus("Couldn't save that position."));
     };
@@ -117,12 +124,31 @@ export default function MyCloset() {
     figure.addEventListener("pointercancel", stop);
   }
 
+  // favourite and season tags
+  const tag = (item, update) => {
+    const next = { ...item, ...update };
+    setItems((all) => all.map((other) => (other.id === item.id ? next : other)));
+    saveItem(next).catch(() => setStatus("Couldn't save that change."));
+  };
+
+  const inColumn = (item, name) => (name === "Favourites" ? Boolean(item.fav) : seasonsOf(item).includes(name));
+  const toggle = (item, name) =>
+    tag(item, name === "Favourites" ? { fav: !item.fav } : { seasons: inColumn(item, name) ? seasonsOf(item).filter((n) => n !== name) : [...seasonsOf(item), name] });
+  // jackets are sorted into winter and spring only
+  const allowed = (item, name) => item.category !== "Jackets" || ["Winter", "Spring", "Favourites"].includes(name);
+
   const piece = (item) => {
     const movable = item.category === "Accessories";
-    const [x, y] = item.pos?.[layout()] || [0, 0];
+    const { x = 0, y = 0 } = item.spot || {};
     return (
-    <figure key={item.id} className={movable ? "movable" : undefined} style={movable ? { translate: `${x}px ${y}px` } : undefined} onPointerDown={movable ? (e) => drag(e, item) : undefined} onDragStart={(e) => e.preventDefault()}>
+    <figure key={item.id} className={movable ? "movable" : undefined} style={movable ? { left: `calc((100% - 60px) * ${x})`, top: y } : undefined} onPointerDown={movable ? (e) => drag(e, item) : undefined} onDragStart={(e) => e.preventDefault()}>
       <Picture blob={item.image} alt={item.category} />
+      {item.fav && !editing && <b className="fav" aria-label="Favourite">★</b>}
+      {editing && (
+        <span className="tags" onPointerDown={(e) => e.stopPropagation()}>
+          <button type="button" aria-pressed={Boolean(item.fav)} aria-label="Favourite" onClick={() => tag(item, { fav: !item.fav })}>{item.fav ? "★" : "☆"}</button>
+        </span>
+      )}
       {editing && (
         <button type="button" aria-label={`Remove from ${item.category}`} onClick={() => deleteItem(item.id).then(() => setItems((all) => all.filter((x) => x.id !== item.id)))}>✕</button>
       )}
@@ -132,7 +158,7 @@ export default function MyCloset() {
   // one line of hanging or standing pieces; wraps as the closet fills up
   const stack = (name) =>
     of(name).length > 0 && (
-      <div key={name} className={`stack row-${name.toLowerCase()}${editing ? " editing" : ""}`} aria-label={name}>
+      <div key={name} className={`stack row-${name.toLowerCase()}${editing ? " editing" : ""}`} aria-label={name} style={name === "Accessories" ? { minHeight: Math.max(0, ...of(name).map((item) => (item.spot?.y || 0) + 70)) } : undefined}>
         {of(name).map(piece)}
       </div>
     );
@@ -146,13 +172,15 @@ export default function MyCloset() {
 
   return (
     <div className="closet-page site" role="dialog" aria-label="My closet">
+      <a className="page-arrow next" href="#outfits" aria-label="Outfit recommendation">→<span aria-hidden="true">Outfit recommendation</span></a>
       <div className="closet-body">
       <div className="section-heading" data-title="my_closet">
         <h2>My Closet</h2>
         <a href="#home" aria-label="Close closet">✕</a>
 
       <div className="closet-add">
-        <button type="button" aria-pressed={editing} onClick={() => setEditing(!editing)}>{editing ? "Done" : "Remove pieces"}</button>
+        <button type="button" aria-pressed={editing} onClick={() => setEditing(!editing)}>{editing ? "Done" : "Edit pieces"}</button>
+        <button type="button" aria-pressed={bySeason} onClick={() => setBySeason(!bySeason)}>Seasons & favourites</button>
         <label>
           Add to
           <select value={category} onChange={(e) => setCategory(e.target.value)}>
@@ -209,7 +237,40 @@ export default function MyCloset() {
         <TouchUp piece={found[fixing]} onCancel={() => setFixing(null)} onDone={(image) => { change(fixing, { image }); setFixing(null); }} />
       )}
 
-      <div className="desktop">
+      {bySeason && (
+        <div className="season-columns">
+          {[...SEASONS, "Favourites"].map((name) => (
+            <section key={name} className="contact-card" data-title={name}>
+              <h3>{name === "Favourites" ? "★ Favourites" : name}</h3>
+              {items.filter((item) => inColumn(item, name)).map((item) => (
+                <span key={item.id} className="worn">
+                  <Picture blob={item.image} alt={item.category} />
+                  <button type="button" className="take-off" aria-label={`Remove from ${name}`} onClick={() => toggle(item, name)}>✕</button>
+                </span>
+              ))}
+              <button type="button" className="closet-button add-to" onClick={() => setChoosing(name)}>+ Add</button>
+            </section>
+          ))}
+        </div>
+      )}
+
+      {choosing && (
+        <div className="touch-up" role="dialog" aria-label={`Add to ${choosing}`}>
+          <p>Tap pieces to add them to {choosing}</p>
+          <div className="touch-tools">
+            <button type="button" onClick={() => setChoosing("")}>Done</button>
+          </div>
+          <div className="picker">
+            {items.filter((item) => allowed(item, choosing)).map((item) => (
+              <button type="button" key={item.id} aria-pressed={inColumn(item, choosing)} onClick={() => toggle(item, choosing)}>
+                <Picture blob={item.image} alt={item.category} />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="desktop" hidden={bySeason}>
         <div>
           {box("clothes", clothes, "Your clothes will hang here.")}
           {box("shoes", ["Shoes"], "Your shoes go here.")}

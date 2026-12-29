@@ -5,6 +5,7 @@ import mascot from "./assets/pofee.webp";
 import ThemeMenu from "./ThemeMenu.jsx";
 import ColourChat from "./ColourChat.jsx";
 import MyCloset from "./MyCloset.jsx";
+import OutfitPage from "./OutfitPage.jsx";
 import "./gyaru.css"; // magazine cover look for the original design
 
 // The song every visitor starts with: NewJeans, "Attention (250 Remix) (Instrumental)"
@@ -288,7 +289,7 @@ function App() {
         </a>
 
         <nav className="navigation">
-          <a href="#closet">My Closet</a>
+          <a href="#features">My Closet</a>
           <a href="#recommendations">Outfit Recommendations</a>
           <a href="#try-outfit">Try Outfit</a>
           <a href="#contact">Contact</a>
@@ -397,7 +398,7 @@ function App() {
           <p>Everything you need to play dress-up with your wardrobe.</p>
         </div>
 
-        <div className="feature-grid">
+        <div id="features" className="feature-grid">
           <a className="feature-card closet-card" href="#closet" id="closet">
             <span className="whiskers whiskers-left" aria-hidden="true"></span>
             <span className="whiskers whiskers-right" aria-hidden="true"></span>
@@ -415,7 +416,7 @@ function App() {
 
           <a
             className="feature-card outfit-card"
-            href="#recommendations"
+            href="#outfits"
             id="recommendations"
           >
             <span className="whiskers whiskers-left" aria-hidden="true"></span>
@@ -527,6 +528,7 @@ function App() {
       <ThemeMenu />
       <ColourChat />
       <MyCloset />
+      <OutfitPage />
     </main>
   );
 }

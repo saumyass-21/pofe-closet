@@ -80,3 +80,55 @@ body:has(.touch-up) .cursor-glitter { display: none !important; }
 .closet-page aside .stack { gap: 12px; padding: 4px; }
 .closet-page aside .stack img { max-width: 60px; }
 @media (max-width: 760px) { .closet-page .desktop { grid-template-columns: minmax(0, 1fr); } }
+/* arrows between closet and outfits */
+.closet-page .page-arrow { position: fixed; top: 50%; z-index: 5; padding: 12px 16px; border: 2px solid var(--ink, #45202f); border-radius: 30px; background: var(--accent, #d93a78); color: var(--on-accent, #fff); box-shadow: 3px 4px 0 var(--ink, #45202f); font-weight: 800; text-decoration: none; }
+.closet-page .page-arrow.next { right: 12px; }
+.closet-page .page-arrow.back { left: 12px; }
+.closet-page .contact-card.outfit { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; min-height: 320px; padding: 24px; }
+.outfit img { max-height: 200px; max-width: 160px; object-fit: contain; }
+@media (max-width: 1100px) {
+  .closet-page .page-arrow { top: auto; bottom: 24px; left: 50%; right: auto; translate: -50% 0; white-space: nowrap; }
+}
+/* land with the cat ears in view */
+#features { scroll-margin-top: 130px; }
+.closet-page .page-arrow.next { text-align: center; line-height: 1.3; }
+/* round arrow with a speech bubble */
+.closet-page .page-arrow.next { display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border-radius: 50%; font-size: 26px; }
+.page-arrow.next span { position: absolute; right: calc(100% + 14px); top: 50%; translate: 0 -50%; padding: 8px 14px; white-space: nowrap; font-size: 14px; background: #fff; color: #45202f; border: 2px solid #45202f; border-radius: 16px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.page-arrow.next span::after { content: ""; position: absolute; left: 100%; top: 50%; translate: 0 -50%; border: 7px solid transparent; border-left-color: #45202f; }
+.page-arrow.next:hover span, .page-arrow.next:focus-visible span { opacity: 1; }
+@media (max-width: 1100px) {
+  .page-arrow.next span { right: auto; left: 50%; top: auto; bottom: calc(100% + 12px); translate: -50% 0; }
+  .page-arrow.next span::after { left: 50%; top: 100%; translate: -50% 0; border: 7px solid transparent; border-top-color: #45202f; }
+}
+/* accessories sit at their saved spots */
+.closet-page aside .stack { display: block; position: relative; height: 100%; padding: 0; }
+.closet-page aside .stack figure.movable { position: absolute; width: 60px; margin: 0; }
+/* outfit planner */
+.closet-add button[aria-pressed="true"] { background: var(--accent, #d93a78); color: var(--on-accent, #fff); }
+.looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.closet-page .contact-card.look { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0; }
+.look > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.look > div button, .picker button { padding: 4px; border: 0; background: none; cursor: pointer; }
+.look img { height: 90px; max-width: 90px; object-fit: contain; }
+.look p { margin: 0; font-size: 13px; text-align: center; }
+.picker { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; max-width: 800px; }
+.picker p { width: 100%; text-align: center; }
+.picker button { background: #fff; border-radius: 12px; }
+.picker img { height: 80px; width: 80px; object-fit: contain; }
+.closet-add input[type="number"] { width: 58px; margin-left: 6px; padding: 7px; font: inherit; }
+.worn { position: relative; }
+.look .worn .take-off { position: absolute; top: 0; right: -2px; width: 22px; height: 22px; padding: 0; border: 1px solid #45202f; border-radius: 50%; background: #fff; color: #45202f; font-size: 11px; }
+.stack figure .fav { position: absolute; bottom: 0; right: 14px; color: #e0a100; font-size: 18px; text-shadow: 0 0 2px #000; }
+.tags { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.tags button { border: 0; background: none; color: #e0a100; font-size: 22px; cursor: pointer; }
+.tags select { max-width: 76px; font-size: 11px; }
+.closet-page .desktop[hidden] { display: none; }
+.season-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.season-columns section { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 6px; min-height: 260px; }
+.season-columns h3 { width: 100%; text-align: center; }
+.season-columns img { height: 70px; max-width: 70px; object-fit: contain; }
+.season-columns .worn .take-off { position: absolute; top: 0; right: -4px; width: 22px; height: 22px; padding: 0; border: 1px solid #45202f; border-radius: 50%; background: #fff; color: #45202f; font-size: 11px; cursor: pointer; }
+.season-columns .add-to { width: max-content; margin: 8px auto 0; flex-basis: auto; }
+.season-columns { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.picker button[aria-pressed="true"] { outline: 4px solid var(--accent, #d93a78); }
