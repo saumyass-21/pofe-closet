@@ -132,3 +132,32 @@ body:has(.touch-up) .cursor-glitter { display: none !important; }
 .season-columns .add-to { width: max-content; margin: 8px auto 0; flex-basis: auto; }
 .season-columns { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
 .picker button[aria-pressed="true"] { outline: 4px solid var(--accent, #d93a78); }
+/* sorting view uses the whole page */
+.closet-page .closet-body:has(.season-columns) { max-width: none; }
+.season-columns > .closet-add { grid-column: 1 / -1; margin: 0; }
+.season-columns section { min-height: 65vh; }
+.tags label { font-size: 10px; white-space: nowrap; }
+.body-picker { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; }
+.body-picker svg { height: min(56vh, 420px); background: #fff; border-radius: 16px; }
+.body-picker .base { fill: #f6ece6; stroke: #555; }
+.body-picker .area { fill: #cfc4bd; cursor: pointer; }
+.body-picker .area:hover { fill: #b3a49c; }
+.body-picker .kept { fill: #6f625d; pointer-events: none; }
+.body-picker .area.on { fill: var(--accent, #d93a78); }
+.body-picker > div { display: flex; flex-direction: column; gap: 6px; }
+.body-picker button { padding: 7px 14px; border: 0; border-radius: 20px; background: #fff; color: #222; cursor: pointer; }
+.body-picker button[aria-pressed="true"] { background: var(--accent, #d93a78); color: var(--on-accent, #fff); }
+.touch-up:has(.body-picker) .touch-tools button { font-weight: 800; }
+/* the sorting view stretches edge to edge */
+.closet-page.closet-page .closet-body.sorting { width: 100%; max-width: none; margin: 0; }
+.closet-page .sorting .season-columns { width: 100%; max-width: none; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.closet-page .sorting .season-columns section { width: auto; max-width: none; margin: 0; min-height: 75vh; }
+.closet-page .sorting .season-columns img { height: 96px; max-width: 96px; }
+/* flex shares the whole row between however many columns there are */
+.closet-page .sorting .season-columns { display: flex; flex-wrap: wrap; align-items: stretch; }
+.closet-page .sorting .season-columns > .closet-add { flex: 0 0 100%; }
+.closet-page .sorting .season-columns section { flex: 1 1 170px; }
+.closet-page .sorting .season-columns > .closet-add { flex: 0 0 100%; }
+.closet-add input[placeholder] { padding: 8px 14px; border: 2px solid var(--ink, #45202f); border-radius: 20px; font: inherit; }
+.drop-occasion { flex-basis: 100%; border: 0; background: none; color: inherit; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.tags small { max-width: 90px; font-size: 10px; line-height: 1.2; }

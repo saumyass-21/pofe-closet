@@ -64,6 +64,25 @@ function savePlaylist(id) {
   }
 }
 
+// what was playing last time, and whether the visitor had stopped it
+const SAVED_MUSIC = "pofe-music";
+
+function loadMusic() {
+  try {
+    return JSON.parse(localStorage.getItem(SAVED_MUSIC)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function saveMusic(update) {
+  try {
+    localStorage.setItem(SAVED_MUSIC, JSON.stringify({ ...loadMusic(), ...update }));
+  } catch {
+    // storage blocked: music works, it just isn't remembered
+  }
+}
+
 function App() {
   const [playerOpen, setPlayerOpen] = useState(false);
   const [songText, setSongText] = useState("");
@@ -83,6 +102,7 @@ function App() {
 
     function startMusic() {
       if (started || !player.current) return;
+      if (loadMusic().stopped) return; // they stopped the music: leave it off
       started = true;
       player.current.play();
     }
@@ -98,10 +118,17 @@ function App() {
           playingPlaylist.current = true;
           currentSong.current = saved;
         }
+        // carry on with the last single song, from where it got to
+        const last = loadMusic();
+        let resumeAt = 0;
+        if (!saved && /^[A-Za-z0-9]{22}$/.test(last.id)) {
+          currentSong.current = last.id;
+          resumeAt = last.position || 0;
+        }
         api.createController(
           spot,
           {
-            uri: saved ? `spotify:playlist:${saved}` : DEFAULT_SONG,
+            uri: saved ? `spotify:playlist:${saved}` : `spotify:track:${currentSong.current}`,
             width: "100%",
             height: saved ? 152 : 80,
           },
@@ -112,7 +139,23 @@ function App() {
             let lastEnd = 0;
             controller.addListener("playback_update", (event) => {
               // keep track of whether music is playing right now
+              const wasPlaying = isPlaying.current;
               isPlaying.current = !event.data.isPaused;
+
+              const at = event.data.position;
+              const left = event.data.duration - at;
+              if (!event.data.isPaused) {
+                if (resumeAt && event.data.duration > 0) {
+                  controller.seek(Math.floor(resumeAt / 1000));
+                  saveMusic({ stopped: false });
+                  resumeAt = 0;
+                } else {
+                  saveMusic({ stopped: false, id: playingPlaylist.current ? null : currentSong.current, position: at });
+                }
+              } else if (wasPlaying && !document.hidden && at > 0 && left > 1200) {
+                // paused by hand (switching tabs clears isPlaying first, so it doesn't count)
+                saveMusic({ stopped: true, position: at });
+              }
 
               // a visitor's playlist moves through its own songs, so leave it alone
               if (playingPlaylist.current) return;
@@ -133,6 +176,8 @@ function App() {
               const next = SONGS[(here + 1) % SONGS.length];
               currentSong.current = next.id;
               loopCount.current = 0;
+              resumeAt = 0;
+              saveMusic({ id: next.id, position: 0 });
               playWhenReady.current = true;
               controller.loadUri(`spotify:track:${next.id}`);
               controller.play();
@@ -200,6 +245,7 @@ function App() {
     currentSong.current = id;
     loopCount.current = 0;
     savePlaylist(type === "playlist" ? id : null); // picking a single song forgets it
+    saveMusic({ stopped: false, id: type === "playlist" ? null : id, position: 0 });
 
     // playlists get a taller player than single songs
     const frame = playerSpot.current.querySelector("iframe");
@@ -246,7 +292,16 @@ function App() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const colours = ["#f2389a", "#ffffff", "#c7a5f5", "#ffe17c", "#e91e8b"];
+    // glitter colours taken from each theme's palette (the lightest shades are left out so they show up)
+    const palettes = {
+      gyaru: ["#e91e8b", "#f2389a", "#ff8fc4", "#ffffff"],
+      coquette: ["#ffc0cb", "#e5bcbc", "#9d7e80", "#8b6b6e"],
+      grunge: ["#8b0000", "#5d3fd3", "#797d62", "#f5f0e6"],
+      webcore: ["#006ee9", "#e8a0ff", "#d0ffa4", "#ffffff"],
+      gothic: ["#9e3440", "#b9b6b4", "#f0ebe4", "#5e1c22"],
+      y2k: ["#ee2f7f", "#e0389c", "#ff9ccc", "#a6215f"],
+      custom: ["var(--accent)", "var(--accent2)", "var(--ink)"],
+    };
     let last = 0;
 
     function sprinkle(event) {
@@ -256,14 +311,15 @@ function App() {
       // one burst every 35ms, so the page stays fast
       if (event.timeStamp - last < 35) return;
       last = event.timeStamp;
+      const colours = palettes[document.documentElement.dataset.skin || "gyaru"] || palettes.gyaru;
 
-      for (let i = 0; i < 2; i++) {
+      for (let i = 0; i < 4; i++) {
         const bit = document.createElement("span");
         bit.className = "cursor-glitter";
-        bit.style.left = `${event.clientX + Math.random() * 24 - 12}px`;
-        bit.style.top = `${event.clientY + Math.random() * 24 - 12}px`;
-        bit.style.width = bit.style.height = `${8 + Math.random() * 12}px`;
-        bit.style.background = colours[Math.floor(Math.random() * colours.length)];
+        bit.style.left = `${event.clientX + Math.random() * 30 - 15}px`;
+        bit.style.top = `${event.clientY + Math.random() * 30 - 15}px`;
+        bit.style.width = bit.style.height = `${1 + Math.random() * 1.2}px`;
+        bit.style.color = colours[Math.floor(Math.random() * colours.length)];
         bit.addEventListener("animationend", () => bit.remove());
         document.body.appendChild(bit);
       }

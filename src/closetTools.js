@@ -106,7 +106,7 @@ let segmenter;
 let namer;
 
 // asks a small vision model which description fits the piece best
-async function classify(image, labels) {
+export async function classify(image, labels) {
   const { pipeline } = await import("@huggingface/transformers");
   namer ||= pipeline("zero-shot-image-classification", "Xenova/clip-vit-base-patch32").catch((error) => {
     namer = undefined;

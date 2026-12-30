@@ -172,6 +172,3 @@ html[data-skin] .heart-toggle { background-image: var(--heart-button); color: va
 html[data-skin] .heart-form input { background: var(--surface); color: var(--ink); border-color: var(--ink); }
 html[data-skin] .heart-form button { background: var(--accent); color: var(--on-accent); border-color: var(--ink); }
 
-/* falling cursor glitter */
-html[data-skin] .cursor-glitter:nth-of-type(odd) { background: var(--accent) !important; }
-html[data-skin] .cursor-glitter:nth-of-type(even) { background: var(--accent2) !important; }

@@ -1,19 +1,22 @@
 import { useState } from "react";
 import { REGIONS } from "./outfitLogic.js";
 
-const both = (d) => <><path d={d} /><path d={d} transform="matrix(-1 0 0 1 200 0)" /></>;
+// headless front view drawn as one side, then mirrored
+const ARM = "M72 46Q50 46 47 66L41 126L29 200Q25 217 31 221L37 219L41 202L57 128L68 82L76 58Z";
+const LEG = "M66 182Q62 232 76 297Q68 328 80 392L76 408Q76 414 91 412L92 394Q97 340 92 298Q99 252 99 212L84 186Z";
+const TORSO = "M92 22H108V36Q112 44 128 46Q140 56 132 86Q120 120 122 134Q123 152 133 182L134 196L100 214L66 196L67 182Q77 152 78 134Q80 120 68 86Q60 56 72 46Q88 44 92 36Z";
+const MIRROR = "matrix(-1 0 0 1 200 0)";
 
-// headless front view; each shape is one area that can be shown or covered
-const SHAPES = {
-  chest: <path d="M74 40Q100 52 126 40L132 70Q100 78 68 70Z" />,
-  shoulders: both("M72 40Q52 42 48 64L66 72Z"),
-  upperArms: both("M48 67L65 75L57 126L41 123Z"),
-  forearms: both("M41 127L56 130L42 204L31 202Z"),
-  midriff: <path d="M74 112H126L123 148H77Z" />,
-  thighs: both("M66 186L98 204L93 284L73 284Z"),
-  knees: both("M73 288H93L91 310H75Z"),
-  calves: both("M75 314H91L90 398H80Z"),
+// every area is a horizontal band cut out of the arm, leg or torso
+const AREAS = {
+  chest: ["torso", 45, 72], shoulders: ["arm", 40, 75], upperArms: ["arm", 77, 126], forearms: ["arm", 129, 199],
+  midriff: ["torso", 108, 150], thighs: ["leg", 214, 284], knees: ["leg", 287, 312], calves: ["leg", 315, 392],
 };
+
+function Band({ part, top, bottom }) {
+  const rect = <rect x="0" y={top} width={part === "torso" ? 200 : 100} height={bottom - top} clipPath={`url(#${part})`} />;
+  return part === "torso" ? rect : <>{rect}<g transform={MIRROR}>{rect}</g></>;
+}
 
 export default function BodyModel({ title, saved, onSave, onCancel }) {
   const [shown, setShown] = useState(saved || []);
@@ -24,11 +27,24 @@ export default function BodyModel({ title, saved, onSave, onCancel }) {
       <p>{title}: tap the areas you’re okay showing</p>
       <div className="body-picker">
         <svg viewBox="0 0 200 420">
-          <path className="base" d="M90 14h20v20q30 4 42 10l8 24-16 62-13 76-6 6-9-4 12-90-2-44q-6 26-3 40l3 62-22 110-2 114 8 10h-18l-4-10-1-112-4-56-4 56-1 112-4 10H72l8-10-2-114-22-110 3-62q3-14-3-40l-2 44 12 90-9 4-6-6-13-76-16-62 8-24q12-6 42-10Z" />
+          <defs>
+            <clipPath id="arm"><path d={ARM} /></clipPath>
+            <clipPath id="leg"><path d={LEG} /></clipPath>
+            <clipPath id="torso"><path d={TORSO} /></clipPath>
+          </defs>
+          <g className="base">
+            {[ARM, LEG].map((d) => <g key={d}><path d={d} /><path d={d} transform={MIRROR} /></g>)}
+            <path d={TORSO} />
+          </g>
+          {/* always covered */}
+          <g className="kept">
+            <Band part="torso" top={73} bottom={104} />
+            <Band part="torso" top={168} bottom={215} />
+          </g>
           {REGIONS.map(([id, label]) => (
             <g key={id} className={shown.includes(id) ? "area on" : "area"} onClick={() => flip(id)}>
               <title>{label}</title>
-              {SHAPES[id]}
+              <Band part={AREAS[id][0]} top={AREAS[id][1]} bottom={AREAS[id][2]} />
             </g>
           ))}
         </svg>

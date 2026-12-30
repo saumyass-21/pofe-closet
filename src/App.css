@@ -1154,19 +1154,24 @@ a {
   z-index: 9999;
   pointer-events: none;
   translate: -50% -50%;
-  /* four point sparkle */
-  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  /* tiny glitter fleck with a faint aura */
+  border-radius: 50%;
+  background: currentColor;
+  /* very pale halo, tinted from the fleck's own colour so every theme and custom mix gets its own */
+  box-shadow:
+    0 0 4px 2px color-mix(in srgb, color-mix(in srgb, currentColor 35%, #ffffff) 55%, transparent),
+    0 0 10px 4px color-mix(in srgb, color-mix(in srgb, currentColor 25%, #ffffff) 30%, transparent);
   animation: glitter-fall 0.8s ease-out forwards;
 }
 
 @keyframes glitter-fall {
   from {
     opacity: 1;
-    transform: scale(1) rotate(0deg);
+    transform: scale(1);
   }
   to {
     opacity: 0;
-    transform: translateY(28px) scale(0.2) rotate(120deg);
+    transform: translateY(28px) scale(0.2);
   }
 }
 

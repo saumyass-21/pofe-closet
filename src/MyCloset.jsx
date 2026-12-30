@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { CATEGORIES, cutOut, deleteItem, loadItems, saveItem, splitOutfit, trim } from "./closetTools.js";
 import TouchUp, { TapPick } from "./TouchUp.jsx";
-import { SEASONS, seasonsOf } from "./outfitLogic.js";
+import ColourPick from "./ColourPick.jsx";
+import { learnCuts, savedCuts } from "./cuts.js";
+import { LENGTHS, showsText, SEASONS, SLEEVES, customOccasions, fitOf, occasionNames, saveOccasions, seasonsOf } from "./outfitLogic.js";
 import "./myCloset.css";
 
 export function Picture({ blob, alt }) {
@@ -26,7 +28,10 @@ export default function MyCloset() {
 
   const [editing, setEditing] = useState(false);
   const [bySeason, setBySeason] = useState(false);
-  const [choosing, setChoosing] = useState(""); // season column being added to
+  const [group, setGroup] = useState("Seasons");
+  const [choosing, setChoosing] = useState("");
+  const [custom, setCustom] = useState(customOccasions); // occasions named by the person
+  const [newName, setNewName] = useState(""); // season column being added to
 
   useEffect(() => {
     const follow = () => setOpen(location.hash === "#closet");
@@ -40,8 +45,8 @@ export default function MyCloset() {
   }, [open]);
 
   async function add(pieces) {
-    const trimmed = await Promise.all(pieces.map(async (p) => ({ category: p.category, image: await trim(p.image) })));
-    const saved = trimmed.map((piece) => ({ id: crypto.randomUUID?.() || `${Date.now()}-${Math.random()}`, category: piece.category, image: piece.image }));
+    const trimmed = await Promise.all(pieces.map(async (p) => ({ category: p.category, colour: p.colour, image: await trim(p.image) })));
+    const saved = trimmed.map((piece) => ({ id: crypto.randomUUID?.() || `${Date.now()}-${Math.random()}`, category: piece.category, colour: piece.colour, image: piece.image }));
     for (const item of saved) await saveItem(item);
     setItems((all) => [...all, ...saved]);
   }
@@ -131,11 +136,41 @@ export default function MyCloset() {
     saveItem(next).catch(() => setStatus("Couldn't save that change."));
   };
 
-  const inColumn = (item, name) => (name === "Favourites" ? Boolean(item.fav) : seasonsOf(item).includes(name));
+  const columns = { Seasons: SEASONS, Occasions: occasionNames(), Favourites: ["Favourites"] };
+  const field = (name) => (SEASONS.includes(name) ? "seasons" : "occasions");
+  const inColumn = (item, name) => (name === "Favourites" ? Boolean(item.fav) : Boolean(item[field(name)]?.includes(name)));
   const toggle = (item, name) =>
-    tag(item, name === "Favourites" ? { fav: !item.fav } : { seasons: inColumn(item, name) ? seasonsOf(item).filter((n) => n !== name) : [...seasonsOf(item), name] });
+    tag(item, name === "Favourites" ? { fav: !item.fav } : { [field(name)]: inColumn(item, name) ? item[field(name)].filter((n) => n !== name) : [...(item[field(name)] || []), name] });
+  const keepOccasions = (list) => { saveOccasions(list); setCustom(list); };
+  function addOccasion() {
+    const name = newName.trim();
+    if (!name) return;
+    const taken = [...occasionNames(), ...SEASONS, "Favourites"].some((n) => n.toLowerCase() === name.toLowerCase());
+    if (taken) return setStatus(`"${name}" already exists.`);
+    keepOccasions([...custom, name]);
+    setNewName("");
+    setStatus("");
+  }
+
   // jackets are sorted into winter and spring only
-  const allowed = (item, name) => item.category !== "Jackets" || ["Winter", "Spring", "Favourites"].includes(name);
+  const allowed = (item, name) => item.category !== "Jackets" || !SEASONS.includes(name) || ["Winter", "Spring"].includes(name);
+
+  // how a piece is cut, for the coverage choices
+  const cut = (item) => {
+    const fit = fitOf(item, savedCuts());
+    const set = (update) => tag(item, { fit: { ...item.fit, ...update } });
+    const pick = (key, options) => (
+      <select aria-label={key} value={fit[key]} onChange={(e) => set({ [key]: e.target.value })}>{Object.keys(options).map((n) => <option key={n}>{n}</option>)}</select>
+    );
+    const check = (key, label) => <label><input type="checkbox" checked={fit[key]} onChange={(e) => set({ [key]: e.target.checked })} />{label}</label>;
+    return (
+      <>
+        {["Tops", "Dresses"].includes(item.category) && <>{pick("sleeves", SLEEVES)}{check("low", "Low neck")}</>}
+        {["Bottoms", "Dresses"].includes(item.category) && pick("length", LENGTHS)}
+        <small>{showsText(item, fit)}</small>
+      </>
+    );
+  };
 
   const piece = (item) => {
     const movable = item.category === "Accessories";
@@ -147,6 +182,8 @@ export default function MyCloset() {
       {editing && (
         <span className="tags" onPointerDown={(e) => e.stopPropagation()}>
           <button type="button" aria-pressed={Boolean(item.fav)} aria-label="Favourite" onClick={() => tag(item, { fav: !item.fav })}>{item.fav ? "★" : "☆"}</button>
+          <ColourPick blob={item.image} value={item.colour} onChange={(colour) => tag(item, { colour })} />
+          {cut(item)}
         </span>
       )}
       {editing && (
@@ -173,14 +210,19 @@ export default function MyCloset() {
   return (
     <div className="closet-page site" role="dialog" aria-label="My closet">
       <a className="page-arrow next" href="#outfits" aria-label="Outfit recommendation">→<span aria-hidden="true">Outfit recommendation</span></a>
-      <div className="closet-body">
+      <div className={bySeason ? "closet-body sorting" : "closet-body"}>
       <div className="section-heading" data-title="my_closet">
         <h2>My Closet</h2>
         <a href="#home" aria-label="Close closet">✕</a>
 
       <div className="closet-add">
-        <button type="button" aria-pressed={editing} onClick={() => setEditing(!editing)}>{editing ? "Done" : "Edit pieces"}</button>
-        <button type="button" aria-pressed={bySeason} onClick={() => setBySeason(!bySeason)}>Seasons & favourites</button>
+        <button type="button" aria-pressed={editing} onClick={() => {
+          setEditing(!editing);
+          if (!editing) {
+            learnCuts(items, setStatus).then(() => setStatus("")).catch(() => setStatus("Couldn't read the cuts automatically. Set them by hand under each piece."));
+          }
+        }}>{editing ? "Done" : "Edit pieces"}</button>
+        <button type="button" aria-pressed={bySeason} onClick={() => setBySeason(!bySeason)}>Sort pieces</button>
         <label>
           Add to
           <select value={category} onChange={(e) => setCategory(e.target.value)}>
@@ -208,6 +250,7 @@ export default function MyCloset() {
                 <Picture blob={piece.image} alt={piece.name} />
                 <button type="button" className="closet-button" onClick={() => setFixing(i)}>Fix edges</button>
                 <label><input type="checkbox" checked={piece.keep} onChange={(e) => change(i, { keep: e.target.checked })} /> {piece.name}</label>
+                <label>Colour <ColourPick blob={piece.image} value={piece.colour} onChange={(colour) => change(i, { colour })} /></label>
                 <select value={piece.category} onChange={(e) => change(i, { category: e.target.value })}>
                   {CATEGORIES.map((name) => <option key={name}>{name}</option>)}
                 </select>
@@ -239,9 +282,19 @@ export default function MyCloset() {
 
       {bySeason && (
         <div className="season-columns">
-          {[...SEASONS, "Favourites"].map((name) => (
+          <div className="closet-add">
+            {Object.keys(columns).map((name) => <button type="button" key={name} aria-pressed={group === name} onClick={() => setGroup(name)}>{name}</button>)}
+          </div>
+          {group === "Occasions" && (
+            <div className="closet-add">
+              <input value={newName} maxLength={30} placeholder="Name your own occasion" aria-label="New occasion" onChange={(e) => setNewName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addOccasion()} />
+              <button type="button" className="closet-button" onClick={addOccasion}>Add occasion</button>
+            </div>
+          )}
+          {columns[group].map((name) => (
             <section key={name} className="contact-card" data-title={name}>
               <h3>{name === "Favourites" ? "★ Favourites" : name}</h3>
+              {custom.includes(name) && <button type="button" className="drop-occasion" onClick={() => keepOccasions(custom.filter((n) => n !== name))}>Delete occasion</button>}
               {items.filter((item) => inColumn(item, name)).map((item) => (
                 <span key={item.id} className="worn">
                   <Picture blob={item.image} alt={item.category} />
